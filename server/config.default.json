@@ -1,0 +1,39 @@
+{
+  "vmax": 11.0,
+  "accel": 0.5,
+  "brake": 0.8,
+  "dwellManeuver": 20.0,
+  "dwellTerminal": 120.0,
+  "stopMode": "all",
+  "activeRoute": "red_completa",
+  "sweepHalfWidth": 1.6,
+  "sweepMargin": 0.3,
+  "clientPose": true,
+  "lootCooldownS": 3600,
+  "storeRadiusM": 30.0,
+  "resetClearM": 150.0,
+  "crateOpenS": 20.0,
+  "depotPos": "",
+  "depotTarget": 10,
+  "perfLog": false,
+  "perfWindowS": 10,
+  "crateLoot": {
+    "mode": "depot",
+    "maxItems": 10,
+    "depot": {
+      "pos": "",
+      "classes": [
+        {"class": "SVD", "nominal": 2, "min": 1},
+        {"class": "Mag_SVD_10Rnd", "nominal": 4, "min": 2},
+        {"class": "Ammo_762x54", "nominal": 4, "min": 2},
+        {"class": "PSO1Optic", "nominal": 2, "min": 1},
+        {"class": "VSS", "nominal": 2, "min": 1},
+        {"class": "Mag_VSS_10Rnd", "nominal": 4, "min": 2},
+        {"class": "Ammo_9x39", "nominal": 4, "min": 2},
+        {"class": "FAL", "nominal": 2, "min": 1},
+        {"class": "Mag_FAL_20Rnd", "nominal": 4, "min": 2},
+        {"class": "Ammo_308Win", "nominal": 4, "min": 2}
+      ]
+    }
+  }
+}

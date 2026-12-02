@@ -1,0 +1,8 @@
+{
+  "activeRoute": "red_completa",
+  "crateLoot": {
+    "mode": "lbcore",
+    "maxItems": 10,
+    "lbcore": {"presets": ["NexoTrain_Crate"]}
+  }
+}

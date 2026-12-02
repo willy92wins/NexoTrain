@@ -1,0 +1,9 @@
+# NexoTrain shipped data
+
+`data/routes/` holds the real routes used by the mod.
+
+`data/consist.json` is the shipped default consist (7 pieces, `gap_m` 0.5). At runtime
+both sides resolve files in this order: `$profile:NexoTrain/<name>` first (server
+operator override), then the copies in this folder inside the PBO. The path forms tried
+for the PBO copies, and the one that worked, are listed in
+`scripts/3_Game/NexoTrain/NT_RouteLoader.c` and printed at load.

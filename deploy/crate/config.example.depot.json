@@ -1,0 +1,22 @@
+{
+  "activeRoute": "red_completa",
+  "depotTarget": 10,
+  "crateLoot": {
+    "mode": "depot",
+    "depot": {
+      "pos": "950.1 173.857 7809",
+      "classes": [
+        {"class": "SVD", "nominal": 2, "min": 1},
+        {"class": "Mag_SVD_10Rnd", "nominal": 4, "min": 2},
+        {"class": "Ammo_762x54", "nominal": 4, "min": 2},
+        {"class": "PSO1Optic", "nominal": 2, "min": 1},
+        {"class": "VSS", "nominal": 2, "min": 1},
+        {"class": "Mag_VSS_10Rnd", "nominal": 4, "min": 2},
+        {"class": "Ammo_9x39", "nominal": 4, "min": 2},
+        {"class": "FAL", "nominal": 2, "min": 1},
+        {"class": "Mag_FAL_20Rnd", "nominal": 4, "min": 2},
+        {"class": "Ammo_308Win", "nominal": 4, "min": 2}
+      ]
+    }
+  }
+}

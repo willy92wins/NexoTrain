@@ -1,0 +1,13 @@
+*.biprivatekey
+*.pbo
+*.bisign
+*.zip
+*.log
+*.rpt
+*.RPT
+*.ADM
+*.mdmp
+*.bin
+__pycache__/
+storage_*/
+profiles/
