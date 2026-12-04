@@ -1,6 +1,8 @@
 # NexoTrain shipped data
 
-`data/routes/` holds the real routes used by the mod.
+The orchestrator copies the real route JSON to `data/routes/red_completa.json` at build
+time; the file in this source tree is a small placeholder with the same path and schema,
+not the 926 KB route. Do not inline the real route file in source.
 
 `data/consist.json` is the shipped default consist (7 pieces, `gap_m` 0.5). At runtime
 both sides resolve files in this order: `$profile:NexoTrain/<name>` first (server

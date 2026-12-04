@@ -1,1 +1,1564 @@
-{"wrecks":[{"model":"train_742_blue.p3d","pos":[10290.211,8.323,2090.137]},{"model":"train_742_blue.p3d","pos":[7763.42,142.327,12399.347]},{"model":"train_742_blue.p3d","pos":[13099.556,8.314,10071.724]},{"model":"train_742_blue.p3d","pos":[13093.853,8.314,10059.707]},{"model":"train_742_blue.p3d","pos":[13055.194,8.307,10022.254]},{"model":"train_742_blue.p3d","pos":[12865.887,8.323,9739.718]},{"model":"train_742_blue.p3d","pos":[13918.519,5.612,13510.109]},{"model":"train_742_blue.p3d","pos":[12334.03,24.369,14330.981]},{"model":"train_742_blue.p3d","pos":[14129.393,5.612,13135.567]},{"model":"train_742_blue.p3d","pos":[2217.225,187.7,5244.676]},{"model":"train_742_blue.p3d","pos":[2211.867,187.72,5232.494]},{"model":"train_742_blue.p3d","pos":[3583.121,222.447,12515.604]},{"model":"train_742_blue.p3d","pos":[3596.144,222.447,12518.437]},{"model":"train_742_red.p3d","pos":[8475.524,8.389,2880.878]},{"model":"train_wagon_box.p3d","pos":[7818.038,6.499,3136.322]},{"model":"train_wagon_box.p3d","pos":[7866.339,6.484,3139.519]},{"model":"train_wagon_box.p3d","pos":[7878.45,6.476,3139.483]},{"model":"train_wagon_box.p3d","pos":[7854.324,6.49,3139.125]},{"model":"train_wagon_box.p3d","pos":[7830.104,6.492,3137.251]},{"model":"train_wagon_box.p3d","pos":[7842.21,6.496,3138.23]},{"model":"train_wagon_box.p3d","pos":[7890.534,6.464,3139.383]},{"model":"train_wagon_box.p3d","pos":[7902.632,6.469,3139.32]},{"model":"train_wagon_box.p3d","pos":[8448.427,7.846,2906.02]},{"model":"train_wagon_box.p3d","pos":[8438.729,7.841,2913.36]},{"model":"train_wagon_box.p3d","pos":[8395.885,7.985,2935.489]},{"model":"train_wagon_box.p3d","pos":[8407.116,7.916,2930.934]},{"model":"train_wagon_box.p3d","pos":[8418.16,7.886,2925.935]},{"model":"train_wagon_box.p3d","pos":[8428.818,7.859,2920.012]},{"model":"train_wagon_box.p3d","pos":[8457.646,7.842,2898.09]},{"model":"train_wagon_box.p3d","pos":[8373.427,8.121,2944.434]},{"model":"train_wagon_box.p3d","pos":[8384.652,8.04,2939.95]},{"model":"train_wagon_box.p3d","pos":[8466.442,7.854,2889.757]},{"model":"train_wagon_box.p3d","pos":[10337.724,7.79,2102.057]},{"model":"train_wagon_box.p3d","pos":[10325.987,7.791,2099.072]},{"model":"train_wagon_box.p3d","pos":[10302.545,7.791,2093.167]},{"model":"train_wagon_box.p3d","pos":[10349.476,7.79,2105.028]},{"model":"train_wagon_box.p3d","pos":[10314.263,7.791,2096.097]},{"model":"train_wagon_box.p3d","pos":[7812.357,141.778,12398.666]},{"model":"train_wagon_box.p3d","pos":[7800.271,141.778,12398.833]},{"model":"train_wagon_box.p3d","pos":[7788.196,141.778,12399.06]},{"model":"train_wagon_box.p3d","pos":[7776.094,141.778,12399.268]},{"model":"train_wagon_box.p3d","pos":[7836.518,141.778,12398.268]},{"model":"train_wagon_box.p3d","pos":[7824.434,141.778,12398.462]},{"model":"train_wagon_box.p3d","pos":[12860.335,7.791,9703.263]},{"model":"train_wagon_box.p3d","pos":[12856.778,7.8,9679.293]},{"model":"train_wagon_box.p3d","pos":[12858.564,7.799,9691.279]},{"model":"train_wagon_box.p3d","pos":[13102.522,7.755,10502.419]},{"model":"train_wagon_box.p3d","pos":[13106.499,7.755,10513.861]},{"model":"train_wagon_box.p3d","pos":[13110.455,7.755,10525.321]},{"model":"train_wagon_box.p3d","pos":[13114.389,7.755,10536.766]},{"model":"train_wagon_box.p3d","pos":[13118.384,7.755,10548.22]},{"model":"train_wagon_box.p3d","pos":[12935.745,7.781,9992.643]},{"model":"train_wagon_box.p3d","pos":[12939.702,7.774,10004.077]},{"model":"train_wagon_box.p3d","pos":[12931.802,7.784,9981.198]},{"model":"train_wagon_box.p3d","pos":[12947.644,7.774,10026.963]},{"model":"train_wagon_box.p3d","pos":[12943.66,7.774,10015.537]},{"model":"train_wagon_box.p3d","pos":[13060.57,7.774,10033.803]},{"model":"train_wagon_box.p3d","pos":[12863.92,7.831,9727.174]},{"model":"train_wagon_box.p3d","pos":[12862.108,7.806,9715.23]},{"model":"train_wagon_box.p3d","pos":[13926.01,5.063,13499.586]},{"model":"train_wagon_box.p3d","pos":[13940.175,5.064,13479.945]},{"model":"train_wagon_box.p3d","pos":[13933.087,5.062,13489.745]},{"model":"train_wagon_box.p3d","pos":[13947.345,5.065,13469.969]},{"model":"train_wagon_box.p3d","pos":[13954.315,5.062,13460.28]},{"model":"train_wagon_box.p3d","pos":[13957.279,5.064,13439.788]},{"model":"train_wagon_box.p3d","pos":[13964.294,5.064,13430.027]},{"model":"train_wagon_box.p3d","pos":[13987.729,5.065,13407.767]},{"model":"train_wagon_box.p3d","pos":[13921.172,5.065,13553.191]},{"model":"train_wagon_box.p3d","pos":[14124.678,5.07,13147.435]},{"model":"train_wagon_box.p3d","pos":[14120.896,5.07,13158.881]},{"model":"train_wagon_box.p3d","pos":[14114.15,5.07,13182.092]},{"model":"train_wagon_box.p3d","pos":[14117.464,5.07,13170.439]},{"model":"train_wagon_box.p3d","pos":[2474.097,192.295,5200.118]},{"model":"train_wagon_box.p3d","pos":[2498.145,192.34,5203.425]},{"model":"train_wagon_box.p3d","pos":[2486.133,192.319,5201.742]},{"model":"train_wagon_box.p3d","pos":[2546.146,192.374,5210.124]},{"model":"train_wagon_box.p3d","pos":[2534.246,192.374,5208.5]},{"model":"train_wagon_box.p3d","pos":[2558.142,192.345,5211.744]},{"model":"train_wagon_box.p3d","pos":[2522.235,192.354,5206.791]},{"model":"train_wagon_box.p3d","pos":[2510.156,192.354,5205.152]},{"model":"train_wagon_box.p3d","pos":[2545.513,191.939,5180.645]},{"model":"train_wagon_box.p3d","pos":[3449.813,221.913,12496.506]},{"model":"train_wagon_box.p3d","pos":[3473.476,221.908,12501.672]},{"model":"train_wagon_box.p3d","pos":[3461.635,221.913,12499.079]},{"model":"train_wagon_box.p3d","pos":[3485.336,221.913,12504.213]},{"model":"train_wagon_flat.p3d","pos":[10363.716,6.384,2108.633]},{"model":"train_wagon_flat.p3d","pos":[12854.691,6.605,9664.786]},{"model":"train_wagon_flat.p3d","pos":[12851.694,6.606,9630.37]},{"model":"train_wagon_flat.p3d","pos":[12850.84,6.606,9613.144]},{"model":"train_wagon_flat.p3d","pos":[12852.771,6.606,9647.676]},{"model":"train_wagon_flat.p3d","pos":[12997.871,6.57,10200.62]},{"model":"train_wagon_flat.p3d","pos":[13003.514,6.57,10216.866]},{"model":"train_wagon_flat.p3d","pos":[12992.242,6.57,10184.356]},{"model":"train_wagon_flat.p3d","pos":[12302.91,22.616,14340.384]},{"model":"train_wagon_flat.p3d","pos":[12286.028,22.695,14344.069]},{"model":"train_wagon_flat.p3d","pos":[12252.148,22.601,14349.878]},{"model":"train_wagon_flat.p3d","pos":[12269.111,22.672,14347.05]},{"model":"train_wagon_flat.p3d","pos":[12319.447,22.597,14335.66]},{"model":"train_wagon_flat.p3d","pos":[2446.804,190.668,5160.68]},{"model":"train_wagon_flat.p3d","pos":[2480.611,190.703,5167.362]},{"model":"train_wagon_flat.p3d","pos":[2497.497,190.694,5170.725]},{"model":"train_wagon_flat.p3d","pos":[2463.688,190.655,5164.095]},{"model":"train_wagon_flat.p3d","pos":[2253.127,186.051,5166.516]},{"model":"train_wagon_flat.p3d","pos":[2252.493,186.017,5185.81]},{"model":"train_wagon_flat.p3d","pos":[2286.197,185.997,5192.603]},{"model":"train_wagon_flat.p3d","pos":[2269.996,186.094,5169.926]},{"model":"train_wagon_flat.p3d","pos":[2286.858,186.041,5173.376]},{"model":"train_wagon_flat.p3d","pos":[2320.571,186.01,5180.205]},{"model":"train_wagon_flat.p3d","pos":[2319.943,185.997,5199.472]},{"model":"train_wagon_flat.p3d","pos":[2303.696,185.996,5176.795]},{"model":"train_wagon_flat.p3d","pos":[2303.096,185.997,5196.012]},{"model":"train_wagon_flat.p3d","pos":[2269.321,186.008,5189.213]},{"model":"train_wagon_flat.p3d","pos":[2514.376,190.685,5174.126]},{"model":"train_wagon_flat.p3d","pos":[2531.225,190.69,5177.479]},{"model":"train_wagon_flat.p3d","pos":[2540.701,190.8,5172.909]},{"model":"train_wagon_flat.p3d","pos":[2523.836,190.761,5169.55]},{"model":"train_wagon_flat.p3d","pos":[2506.953,190.772,5166.202]},{"model":"train_wagon_flat.p3d","pos":[901.67,181.581,7644.374]},{"model":"train_wagon_flat.p3d","pos":[904.804,181.581,7627.469]},{"model":"train_wagon_flat.p3d","pos":[907.932,181.581,7610.553]},{"model":"train_wagon_flat.p3d","pos":[911.057,181.581,7593.638]},{"model":"train_wagon_flat.p3d","pos":[903.945,181.836,7734.869]},{"model":"train_wagon_flat.p3d","pos":[904.881,181.819,7752.108]},{"model":"train_wagon_flat.p3d","pos":[904.633,181.793,7717.666]},{"model":"train_wagon_flat.p3d","pos":[906.948,181.718,7700.696]},{"model":"train_wagon_flat.p3d","pos":[7244.447,6.759,3267.894]},{"model":"train_wagon_flat.p3d","pos":[7275.254,6.769,3283.305]},{"model":"train_wagon_flat.p3d","pos":[7259.732,6.768,3275.849]},{"model":"train_wagon_tanker.p3d","pos":[12905.805,7.935,9945.449]},{"model":"train_wagon_tanker.p3d","pos":[12909.233,7.935,9967.852]},{"model":"train_wagon_tanker.p3d","pos":[12907.515,7.935,9956.665]},{"model":"train_wagon_tanker.p3d","pos":[12904.06,7.935,9934.237]},{"model":"train_wagon_tanker.p3d","pos":[12902.331,7.935,9923.05]},{"model":"train_wagon_tanker.p3d","pos":[12900.605,7.935,9911.821]},{"model":"train_wagon_tanker.p3d","pos":[7289.677,7.986,2750.834]},{"model":"train_wagon_tanker.p3d","pos":[7255.557,7.973,2745.801]},{"model":"train_wagon_tanker.p3d","pos":[7311.549,8.002,2757.065]},{"model":"train_wagon_tanker.p3d","pos":[7322.467,7.996,2760.208]},{"model":"train_wagon_tanker.p3d","pos":[7300.605,7.984,2753.946]},{"model":"train_wagon_tanker.p3d","pos":[7299.08,7.978,2758.364]},{"model":"train_wagon_tanker.p3d","pos":[7257.062,7.972,2741.375]},{"model":"train_wagon_tanker.p3d","pos":[7266.426,7.921,2748.956]},{"model":"train_wagon_tanker.p3d","pos":[7309.949,8.002,2761.518]},{"model":"train_wagon_tanker.p3d","pos":[7267.931,7.928,2744.53]},{"model":"train_wagon_tanker.p3d","pos":[7288.18,7.968,2755.244]},{"model":"train_wagon_tanker.p3d","pos":[7278.841,7.922,2747.684]},{"model":"train_wagon_tanker.p3d","pos":[7277.311,7.913,2752.09]},{"model":"train_wagon_tanker.p3d","pos":[7333.183,8.002,2763.864]},{"model":"train_742_blue.p3d","pos":[10130.127,8.323,2045.328]},{"model":"train_wagon_flat.p3d","pos":[3366.635,220.604,12482.748]},{"model":"train_wagon_flat.p3d","pos":[10115.288,6.384,2041.531]},{"model":"train_wagon_flat.p3d","pos":[3400.367,220.604,12490.165]},{"model":"train_wagon_flat.p3d","pos":[3383.475,220.604,12486.544]}]}
+{
+ "wrecks": [
+  {
+   "model": "train_742_blue.p3d",
+   "pos": [
+    10290.211,
+    8.323,
+    2090.137
+   ]
+  },
+  {
+   "model": "train_742_blue.p3d",
+   "pos": [
+    7763.42,
+    142.327,
+    12399.347
+   ]
+  },
+  {
+   "model": "train_742_blue.p3d",
+   "pos": [
+    13099.556,
+    8.314,
+    10071.724
+   ]
+  },
+  {
+   "model": "train_742_blue.p3d",
+   "pos": [
+    13093.853,
+    8.314,
+    10059.707
+   ]
+  },
+  {
+   "model": "train_742_blue.p3d",
+   "pos": [
+    13055.194,
+    8.307,
+    10022.254
+   ]
+  },
+  {
+   "model": "train_742_blue.p3d",
+   "pos": [
+    12865.887,
+    8.323,
+    9739.718
+   ]
+  },
+  {
+   "model": "train_742_blue.p3d",
+   "pos": [
+    13918.519,
+    5.612,
+    13510.109
+   ]
+  },
+  {
+   "model": "train_742_blue.p3d",
+   "pos": [
+    12334.03,
+    24.369,
+    14330.981
+   ]
+  },
+  {
+   "model": "train_742_blue.p3d",
+   "pos": [
+    14129.393,
+    5.612,
+    13135.567
+   ]
+  },
+  {
+   "model": "train_742_blue.p3d",
+   "pos": [
+    2217.225,
+    187.7,
+    5244.676
+   ]
+  },
+  {
+   "model": "train_742_blue.p3d",
+   "pos": [
+    2211.867,
+    187.72,
+    5232.494
+   ]
+  },
+  {
+   "model": "train_742_blue.p3d",
+   "pos": [
+    3583.121,
+    222.447,
+    12515.604
+   ]
+  },
+  {
+   "model": "train_742_blue.p3d",
+   "pos": [
+    3596.144,
+    222.447,
+    12518.437
+   ]
+  },
+  {
+   "model": "train_742_red.p3d",
+   "pos": [
+    8475.524,
+    8.389,
+    2880.878
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    7818.038,
+    6.499,
+    3136.322
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    7866.339,
+    6.484,
+    3139.519
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    7878.45,
+    6.476,
+    3139.483
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    7854.324,
+    6.49,
+    3139.125
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    7830.104,
+    6.492,
+    3137.251
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    7842.21,
+    6.496,
+    3138.23
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    7890.534,
+    6.464,
+    3139.383
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    7902.632,
+    6.469,
+    3139.32
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    8448.427,
+    7.846,
+    2906.02
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    8438.729,
+    7.841,
+    2913.36
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    8395.885,
+    7.985,
+    2935.489
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    8407.116,
+    7.916,
+    2930.934
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    8418.16,
+    7.886,
+    2925.935
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    8428.818,
+    7.859,
+    2920.012
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    8457.646,
+    7.842,
+    2898.09
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    8373.427,
+    8.121,
+    2944.434
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    8384.652,
+    8.04,
+    2939.95
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    8466.442,
+    7.854,
+    2889.757
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    10337.724,
+    7.79,
+    2102.057
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    10325.987,
+    7.791,
+    2099.072
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    10302.545,
+    7.791,
+    2093.167
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    10349.476,
+    7.79,
+    2105.028
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    10314.263,
+    7.791,
+    2096.097
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    7812.357,
+    141.778,
+    12398.666
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    7800.271,
+    141.778,
+    12398.833
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    7788.196,
+    141.778,
+    12399.06
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    7776.094,
+    141.778,
+    12399.268
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    7836.518,
+    141.778,
+    12398.268
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    7824.434,
+    141.778,
+    12398.462
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    12860.335,
+    7.791,
+    9703.263
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    12856.778,
+    7.8,
+    9679.293
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    12858.564,
+    7.799,
+    9691.279
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    13102.522,
+    7.755,
+    10502.419
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    13106.499,
+    7.755,
+    10513.861
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    13110.455,
+    7.755,
+    10525.321
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    13114.389,
+    7.755,
+    10536.766
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    13118.384,
+    7.755,
+    10548.22
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    12935.745,
+    7.781,
+    9992.643
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    12939.702,
+    7.774,
+    10004.077
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    12931.802,
+    7.784,
+    9981.198
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    12947.644,
+    7.774,
+    10026.963
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    12943.66,
+    7.774,
+    10015.537
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    13060.57,
+    7.774,
+    10033.803
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    12863.92,
+    7.831,
+    9727.174
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    12862.108,
+    7.806,
+    9715.23
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    13926.01,
+    5.063,
+    13499.586
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    13940.175,
+    5.064,
+    13479.945
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    13933.087,
+    5.062,
+    13489.745
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    13947.345,
+    5.065,
+    13469.969
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    13954.315,
+    5.062,
+    13460.28
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    13957.279,
+    5.064,
+    13439.788
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    13964.294,
+    5.064,
+    13430.027
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    13987.729,
+    5.065,
+    13407.767
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    13921.172,
+    5.065,
+    13553.191
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    14124.678,
+    5.07,
+    13147.435
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    14120.896,
+    5.07,
+    13158.881
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    14114.15,
+    5.07,
+    13182.092
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    14117.464,
+    5.07,
+    13170.439
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    2474.097,
+    192.295,
+    5200.118
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    2498.145,
+    192.34,
+    5203.425
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    2486.133,
+    192.319,
+    5201.742
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    2546.146,
+    192.374,
+    5210.124
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    2534.246,
+    192.374,
+    5208.5
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    2558.142,
+    192.345,
+    5211.744
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    2522.235,
+    192.354,
+    5206.791
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    2510.156,
+    192.354,
+    5205.152
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    2545.513,
+    191.939,
+    5180.645
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    3449.813,
+    221.913,
+    12496.506
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    3473.476,
+    221.908,
+    12501.672
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    3461.635,
+    221.913,
+    12499.079
+   ]
+  },
+  {
+   "model": "train_wagon_box.p3d",
+   "pos": [
+    3485.336,
+    221.913,
+    12504.213
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    10363.716,
+    6.384,
+    2108.633
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    12854.691,
+    6.605,
+    9664.786
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    12851.694,
+    6.606,
+    9630.37
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    12850.84,
+    6.606,
+    9613.144
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    12852.771,
+    6.606,
+    9647.676
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    12997.871,
+    6.57,
+    10200.62
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    13003.514,
+    6.57,
+    10216.866
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    12992.242,
+    6.57,
+    10184.356
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    12302.91,
+    22.616,
+    14340.384
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    12286.028,
+    22.695,
+    14344.069
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    12252.148,
+    22.601,
+    14349.878
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    12269.111,
+    22.672,
+    14347.05
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    12319.447,
+    22.597,
+    14335.66
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2446.804,
+    190.668,
+    5160.68
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2480.611,
+    190.703,
+    5167.362
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2497.497,
+    190.694,
+    5170.725
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2463.688,
+    190.655,
+    5164.095
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2253.127,
+    186.051,
+    5166.516
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2252.493,
+    186.017,
+    5185.81
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2286.197,
+    185.997,
+    5192.603
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2269.996,
+    186.094,
+    5169.926
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2286.858,
+    186.041,
+    5173.376
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2320.571,
+    186.01,
+    5180.205
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2319.943,
+    185.997,
+    5199.472
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2303.696,
+    185.996,
+    5176.795
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2303.096,
+    185.997,
+    5196.012
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2269.321,
+    186.008,
+    5189.213
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2514.376,
+    190.685,
+    5174.126
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2531.225,
+    190.69,
+    5177.479
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2540.701,
+    190.8,
+    5172.909
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2523.836,
+    190.761,
+    5169.55
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    2506.953,
+    190.772,
+    5166.202
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    901.67,
+    181.581,
+    7644.374
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    904.804,
+    181.581,
+    7627.469
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    907.932,
+    181.581,
+    7610.553
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    911.057,
+    181.581,
+    7593.638
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    903.945,
+    181.836,
+    7734.869
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    904.881,
+    181.819,
+    7752.108
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    904.633,
+    181.793,
+    7717.666
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    906.948,
+    181.718,
+    7700.696
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    7244.447,
+    6.759,
+    3267.894
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    7275.254,
+    6.769,
+    3283.305
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    7259.732,
+    6.768,
+    3275.849
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    12905.805,
+    7.935,
+    9945.449
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    12909.233,
+    7.935,
+    9967.852
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    12907.515,
+    7.935,
+    9956.665
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    12904.06,
+    7.935,
+    9934.237
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    12902.331,
+    7.935,
+    9923.05
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    12900.605,
+    7.935,
+    9911.821
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    7289.677,
+    7.986,
+    2750.834
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    7255.557,
+    7.973,
+    2745.801
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    7311.549,
+    8.002,
+    2757.065
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    7322.467,
+    7.996,
+    2760.208
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    7300.605,
+    7.984,
+    2753.946
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    7299.08,
+    7.978,
+    2758.364
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    7257.062,
+    7.972,
+    2741.375
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    7266.426,
+    7.921,
+    2748.956
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    7309.949,
+    8.002,
+    2761.518
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    7267.931,
+    7.928,
+    2744.53
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    7288.18,
+    7.968,
+    2755.244
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    7278.841,
+    7.922,
+    2747.684
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    7277.311,
+    7.913,
+    2752.09
+   ]
+  },
+  {
+   "model": "train_wagon_tanker.p3d",
+   "pos": [
+    7333.183,
+    8.002,
+    2763.864
+   ]
+  },
+  {
+   "model": "train_742_blue.p3d",
+   "pos": [
+    10130.127,
+    8.323,
+    2045.328
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    3366.635,
+    220.604,
+    12482.748
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    10115.288,
+    6.384,
+    2041.531
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    3400.367,
+    220.604,
+    12490.165
+   ]
+  },
+  {
+   "model": "train_wagon_flat.p3d",
+   "pos": [
+    3383.475,
+    220.604,
+    12486.544
+   ]
+  },
+  {
+   "model": "container_1d.p3d",
+   "pos": [
+    10052.4,
+    7.27256,
+    1781.55
+   ]
+  },
+  {
+   "model": "container_1c.p3d",
+   "pos": [
+    2323.7,
+    188.02,
+    5200.24
+   ]
+  },
+  {
+   "model": "container_1d.p3d",
+   "pos": [
+    2316.18,
+    187.971,
+    5198.7
+   ]
+  },
+  {
+   "model": "container_1a.p3d",
+   "pos": [
+    2306.87,
+    187.997,
+    5196.78
+   ]
+  },
+  {
+   "model": "container_1d.p3d",
+   "pos": [
+    2299.41,
+    187.971,
+    5195.19
+   ]
+  },
+  {
+   "model": "container_1a.p3d",
+   "pos": [
+    2289.94,
+    187.997,
+    5193.35
+   ]
+  },
+  {
+   "model": "container_1a.p3d",
+   "pos": [
+    2282.45,
+    187.997,
+    5191.85
+   ]
+  },
+  {
+   "model": "container_1aoh.p3d",
+   "pos": [
+    2269.08,
+    187.934,
+    5189.12
+   ]
+  },
+  {
+   "model": "container_1bo.p3d",
+   "pos": [
+    2256.34,
+    187.938,
+    5186.54
+   ]
+  },
+  {
+   "model": "container_1c.p3d",
+   "pos": [
+    2248,
+    188.04,
+    5184.86
+   ]
+  },
+  {
+   "model": "container_1moh.p3d",
+   "pos": [
+    2520.06,
+    192.734,
+    5168.81
+   ]
+  },
+  {
+   "model": "container_1moh.p3d",
+   "pos": [
+    2525.92,
+    192.715,
+    5169.96
+   ]
+  },
+  {
+   "model": "wreck_brdm.p3d",
+   "pos": [
+    2451.34,
+    192.173,
+    5161.64
+   ]
+  },
+  {
+   "model": "container_1mo.p3d",
+   "pos": [
+    2460.99,
+    192.67,
+    5163.62
+   ]
+  },
+  {
+   "model": "wreck_brdm.p3d",
+   "pos": [
+    2475.33,
+    192.134,
+    5166.53
+   ]
+  },
+  {
+   "model": "container_1moh.p3d",
+   "pos": [
+    2482.64,
+    192.702,
+    5167.75
+   ]
+  },
+  {
+   "model": "container_1mo.p3d",
+   "pos": [
+    2493.71,
+    192.595,
+    5169.96
+   ]
+  },
+  {
+   "model": "container_1mo.p3d",
+   "pos": [
+    2510.72,
+    192.537,
+    5173.31
+   ]
+  },
+  {
+   "model": "container_1c.p3d",
+   "pos": [
+    907.501,
+    183.583,
+    7612.73
+   ]
+  },
+  {
+   "model": "misc_boardspack1.p3d",
+   "pos": [
+    12851.2,
+    8.32121,
+    9626.93
+   ]
+  },
+  {
+   "model": "misc_pallets2.p3d",
+   "pos": [
+    12851.9,
+    7.75594,
+    9634.55
+   ]
+  },
+  {
+   "model": "misc_pallets3.p3d",
+   "pos": [
+    12851.8,
+    8.10239,
+    9636.23
+   ]
+  },
+  {
+   "model": "misc_pallets3.p3d",
+   "pos": [
+    12851.9,
+    8.10239,
+    9637.81
+   ]
+  },
+  {
+   "model": "misc_boardspack2.p3d",
+   "pos": [
+    12854.2,
+    8.03924,
+    9658.08
+   ]
+  },
+  {
+   "model": "misc_pallets3.p3d",
+   "pos": [
+    12854.4,
+    8.10065,
+    9660.45
+   ]
+  },
+  {
+   "model": "misc_boardspack1.p3d",
+   "pos": [
+    12855.4,
+    8.32754,
+    9668.09
+   ]
+  },
+  {
+   "model": "misc_boardspack2.p3d",
+   "pos": [
+    12855.8,
+    8.03924,
+    9671.17
+   ]
+  },
+  {
+   "model": "rail_polet.p3d",
+   "pos": [
+    12930,
+    10.2149,
+    9988.76
+   ]
+  },
+  {
+   "model": "lamp_ind.p3d",
+   "pos": [
+    13974.4,
+    7.97616,
+    13422.6
+   ]
+  },
+  {
+   "model": "lamp_ind.p3d",
+   "pos": [
+    13940,
+    7.97616,
+    13470.6
+   ]
+  },
+  {
+   "model": "lamp_ind.p3d",
+   "pos": [
+    13912,
+    7.97616,
+    13508.5
+   ]
+  },
+  {
+   "model": "rail_polett1.p3d",
+   "pos": [
+    13922.2,
+    7.93175,
+    13497.2
+   ]
+  },
+  {
+   "model": "rail_polett1.p3d",
+   "pos": [
+    14001.7,
+    7.93175,
+    13425
+   ]
+  },
+  {
+   "model": "rail_polett1.p3d",
+   "pos": [
+    13983.2,
+    7.93175,
+    13411.7
+   ]
+  },
+  {
+   "model": "wall_gate_ind2rail_r.p3d",
+   "pos": [
+    2197.14,
+    186.562,
+    5151.09
+   ]
+  },
+  {
+   "model": "container_1bo.p3d",
+   "pos": [
+    12301,
+    24.5436,
+    14340.8
+   ]
+  },
+  {
+   "model": "wall_gate_ind2rail_r.p3d",
+   "pos": [
+    2186.46,
+    186.63,
+    5178.5
+   ]
+  },
+  {
+   "model": "wall_gate_ind2rail_l.p3d",
+   "pos": [
+    2195.8,
+    186.706,
+    5165.83
+   ]
+  },
+  {
+   "model": "wall_gate_ind2rail_r.p3d",
+   "pos": [
+    2195.95,
+    186.589,
+    5165.67
+   ]
+  },
+  {
+   "model": "wall_gate_ind2rail_l.p3d",
+   "pos": [
+    12851,
+    7.23399,
+    9577.69
+   ]
+  },
+  {
+   "model": "wall_gate_ind2rail_r.p3d",
+   "pos": [
+    12851.1,
+    7.17066,
+    9577.68
+   ]
+  },
+  {
+   "model": "wall_gate_ind2rail_l.p3d",
+   "pos": [
+    12900.9,
+    7.20857,
+    9902.79
+   ]
+  }
+ ]
+}

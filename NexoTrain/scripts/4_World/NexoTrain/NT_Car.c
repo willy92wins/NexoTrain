@@ -23,6 +23,12 @@ class NT_Car_Base extends House
 	int m_NT_ComputedCount = 0;
 	int m_NT_LastComputedClientMs = 0;
 
+	// Last pose applied by the frame update on the client.
+	vector m_NT_FramePos = vector.Zero;
+	bool m_NT_HasFramePose = false;
+	// Pose test only: 0 normal, 1 network callback without the frame update (as 0.9.0-rc3), 2 as 1 with the pitch negated.
+	static int s_NT_DiagMode = 0;
+
 	static ref NT_Route s_NT_ClientRoute;
 	static ref NT_ConsistDef s_NT_ClientConsist;
 	static ref NT_ConsistPose s_NT_ClientPose;
@@ -256,13 +262,145 @@ class NT_Car_Base extends House
 		return true;
 	}
 
+	// Pose of this piece at the client time, from the synced keyframe and the estimated server clock.
+	// The model forward and the bogie points of the result stay in s_NT_ClientPose.
+	bool NT_ClientEvalPose(int clientNowMs, out vector pos, out float yawRad, out float pitchRad)
+	{
+		pos = vector.Zero;
+		yawRad = 0.0;
+		pitchRad = 0.0;
+		if (!NT_EnsureClientState())
+			return false;
+		if (m_NT_T0 == 0)
+			return false;
+		int serverTimeMs = 0;
+		if (!NT_ClientClock().ServerTime(clientNowMs, serverTimeMs))
+			return false;
+		float dt = (serverTimeMs - m_NT_T0) * 0.001;
+		// The next keyframe arrives late by the network delay: a braking train stops, it never rolls back.
+		if (m_NT_A < 0.0)
+		{
+			float stopT = -m_NT_V0 / m_NT_A;
+			if (dt > stopT)
+				dt = stopT;
+		}
+		// A keyframe can arrive a little before its time.
+		if (dt < -0.5 || (dt < 0.0 && m_NT_V0 <= 0.0))
+			dt = 0.0;
+		float sLeg = m_NT_S0 + m_NT_V0 * dt + m_NT_A * dt * dt * 0.5;
+		int leg = m_NT_Leg;
+		int cycle = m_NT_Cycle;
+		int legCount = s_NT_ClientRoute.LegCount();
+		float legLen = s_NT_ClientRoute.LegLength(leg);
+		if (legLen <= 0.0)
+			return false;
+		// Keep rolling into the neighbour leg while its keyframe is on the way. Only a reversal holds the train.
+		int guard = 0;
+		while (sLeg > legLen && guard < 8)
+		{
+			guard = guard + 1;
+			if (s_NT_ClientRoute.IsReversal(leg))
+			{
+				sLeg = legLen;
+				break;
+			}
+			sLeg = sLeg - legLen;
+			leg = leg + 1;
+			if (leg >= legCount)
+			{
+				leg = 0;
+				cycle = cycle + 1;
+			}
+			legLen = s_NT_ClientRoute.LegLength(leg);
+		}
+		if (sLeg < 0.0)
+		{
+			if (leg > 0 && !s_NT_ClientRoute.IsReversal(leg - 1))
+			{
+				leg = leg - 1;
+				sLeg = sLeg + s_NT_ClientRoute.LegLength(leg);
+			}
+			if (sLeg < 0.0)
+				sLeg = 0.0;
+		}
+		s_NT_ClientPose.SetCycleIndex(cycle);
+		return s_NT_ClientPose.ComputePoseForPiece(leg, sLeg, m_NT_PieceIndex, pos, yawRad, pitchRad);
+	}
+
+	// Client only. The engine calls OnNetworkTransformUpdate when a network update arrives, not every
+	// frame (entity.c:60), so the visible movement is made here, once per rendered frame.
+	void NT_ClientFrame(int clientNowMs)
+	{
+		vector posePos = vector.Zero;
+		float yawRad = 0.0;
+		float pitchRad = 0.0;
+		if (!NT_ClientEvalPose(clientNowMs, posePos, yawRad, pitchRad))
+			return;
+		vector poseDir = s_NT_ClientPose.m_LastDir;
+		if (m_NT_HasFramePose && vector.DistanceSq(posePos, m_NT_FramePos) < 0.00000001 && vector.DistanceSq(GetPosition(), posePos) < 0.000001)
+			return;
+		vector mat[4];
+		Math3D.DirectionAndUpMatrix(poseDir, Vector(0, 1, 0), mat);
+		mat[3] = posePos;
+		SetTransform(mat);
+		Update();
+		m_NT_FramePos = posePos;
+		m_NT_HasFramePose = true;
+	}
+
+	static bool NT_ClientPoseEnabled()
+	{
+		NT_ConfigData cfg = NT_Config.LoadOrCreateDefault();
+		if (cfg && !cfg.clientPose)
+			return false;
+		return true;
+	}
+
+	// One call per client frame: every known piece, then the crate on its wagon.
+	static void NT_ClientFrameAll()
+	{
+		if (!NT_ClientPoseEnabled() || s_NT_DiagMode != 0)
+			return;
+		if (!s_NT_KnownPieces)
+			return;
+		int nowMs = GetGame().GetTime();
+		int i = 0;
+		bool lost = false;
+		for (i = 0; i < s_NT_KnownPieces.Count(); i++)
+		{
+			NT_Car_Base car = s_NT_KnownPieces.Get(i);
+			if (!car)
+			{
+				lost = true;
+				continue;
+			}
+			if (!car.NT_ClientRouteMismatch())
+				car.NT_ClientFrame(nowMs);
+		}
+		if (lost)
+			NT_PruneKnownPieces();
+	}
+
+	static NT_Car_Base NT_KnownPieceByIndex(int pieceIndex)
+	{
+		if (!s_NT_KnownPieces)
+			return null;
+		int i = 0;
+		for (i = 0; i < s_NT_KnownPieces.Count(); i++)
+		{
+			NT_Car_Base car = s_NT_KnownPieces.Get(i);
+			if (car && car.m_NT_T0 != 0 && car.m_NT_PieceIndex == pieceIndex)
+				return car;
+		}
+		return null;
+	}
+
 	override bool OnNetworkTransformUpdate(out vector pos, out vector ypr)
 	{
 		if (GetGame().IsServer())
 			return false;
 		NT_RegisterKnownPiece(this);
-		NT_ConfigData cfg = NT_Config.LoadOrCreateDefault();
-		if (cfg && !cfg.clientPose)
+		if (!NT_ClientPoseEnabled())
 			return false;
 		if (NT_ClientRouteMismatch())
 		{
@@ -273,31 +411,14 @@ class NT_Car_Base extends House
 			}
 			return false;
 		}
-		if (!NT_EnsureClientState())
-			return false;
-		if (m_NT_T0 == 0)
-			return false;
-		int serverTimeMs = 0;
-		if (!NT_ClientClock().ServerTime(GetGame().GetTime(), serverTimeMs))
-			return false;
-		int dtMs = serverTimeMs - m_NT_T0;
-		if (dtMs < 0)
-			dtMs = 0;
-		float dt = dtMs * 0.001;
-		float sLeg = m_NT_S0 + m_NT_V0 * dt + m_NT_A * dt * dt * 0.5;
-		float legLen = s_NT_ClientRoute.LegLength(m_NT_Leg);
-		if (legLen <= 0.0)
-			return false;
-		if (sLeg < 0.0)
-			sLeg = 0.0;
-		if (sLeg > legLen)
-			sLeg = legLen;
-		s_NT_ClientPose.SetCycleIndex(m_NT_Cycle);
 		vector posePos = vector.Zero;
 		float yawRad = 0.0;
 		float pitchRad = 0.0;
-		if (!s_NT_ClientPose.ComputePoseForPiece(m_NT_Leg, sLeg, m_NT_PieceIndex, posePos, yawRad, pitchRad))
+		if (!NT_ClientEvalPose(GetGame().GetTime(), posePos, yawRad, pitchRad))
 			return false;
+		// Mode 2 of the pose test writes the other pitch sign, to measure which one the engine wants.
+		if (s_NT_DiagMode == 2)
+			pitchRad = -pitchRad;
 		pos = posePos;
 		ypr = Vector(yawRad, pitchRad, 0.0);
 		// Kept for the client test logger: value members only, no allocation on this path.

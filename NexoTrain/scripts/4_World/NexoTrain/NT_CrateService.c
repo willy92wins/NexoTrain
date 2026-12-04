@@ -8,6 +8,9 @@ class NT_CrateService
 	bool m_MutexHeld = false;
 	int m_LotsDelivered = 0;
 	int m_LastFillCount = 0;
+	// Epoch whose lot is in the open crate but not marked delivered yet; -1 = none.
+	int m_PendingDeliverEpoch = -1;
+	int m_PendingDeliverMs = 0;
 	bool m_TestCrashAfterReserve = false;
 	// Reused fill buffer: the fill runs on an open, not on the per-tick path.
 	ref array<EntityAI> m_FillItems = new array<EntityAI>;
@@ -106,6 +109,8 @@ class NT_CrateService
 			return;
 		}
 		m_Crate.DisableSimulation(true);
+		m_Crate.NT_SetOpenSeconds(NT_Config.CrateOpenS());
+		m_Crate.NT_SetCarPiece(m_FlatPieceIndex);
 		NT_StateStore stateStore = m_Train.StateStore();
 		if (stateStore && stateStore.CrateOpened())
 			m_Crate.Open();
@@ -397,19 +402,7 @@ class NT_CrateService
 		NT_Car_Base flat = m_Train.PieceAt(m_FlatPieceIndex);
 		if (!flat)
 			return;
-		vector mat[4];
-		flat.GetTransform(mat);
-		vector offset = Vector(0, 0.774 + 0.05, 0);
-		vector pos = mat[3] + mat[0] * offset[0];
-		pos = pos + mat[1] * offset[1];
-		pos = pos + mat[2] * offset[2];
-		vector crateMat[4];
-		crateMat[0] = mat[0];
-		crateMat[1] = mat[1];
-		crateMat[2] = mat[2];
-		crateMat[3] = pos;
-		m_Crate.SetTransform(crateMat);
-		m_Crate.Update();
+		m_Crate.NT_PlaceOnCar(flat);
 	}
 
 	// Validation shared by the action and the test runner. No log here: the begin and
@@ -583,31 +576,47 @@ class NT_CrateService
 		}
 		m_LastFillCount = CrateItemCount();
 		m_Crate.Open();
-		if (!stateStore.SetLotDelivered(epoch))
-		{
-			reason = "deliver_write_failed";
-			LogRejected(reason);
-			ReleaseMutex(openerId);
-			return false;
-		}
-		NT_StateStore verifyDone = new NT_StateStore;
-		verifyDone.Load();
-		if (verifyDone.LotState() != 2 || !verifyDone.CrateOpened())
-		{
-			reason = "deliver_write_failed";
-			LogRejected(reason);
-			ReleaseMutex(openerId);
-			return false;
-		}
+		// The delivered mark is a second durable write: it goes to a later tick so one tick never
+		// pays for both. A crash in between reads as a reserved lot, which is never made again.
+		m_PendingDeliverEpoch = epoch;
+		m_PendingDeliverMs = GetGame().GetTime();
 		m_LotsDelivered = m_LotsDelivered + 1;
 		ReleaseMutex(openerId);
 		Print("[NT] CRATE_OPENED epoch=" + epoch.ToString() + " items=" + m_LastFillCount.ToString());
 		return true;
 	}
 
+	// Second half of an open, from the service tick: marks the reserved lot as delivered.
+	void ProcessPendingDeliver(int nowMs)
+	{
+		if (m_PendingDeliverEpoch < 0 || !m_Train)
+			return;
+		if (nowMs - m_PendingDeliverMs < NT_TICK_MS)
+			return;
+		int epoch = m_PendingDeliverEpoch;
+		m_PendingDeliverEpoch = -1;
+		NT_StateStore stateStore = m_Train.StateStore();
+		// A reset in between owns the state now: the mark of the old epoch must not land on it.
+		if (!stateStore || stateStore.LootEpoch() != epoch || stateStore.LotEpoch() != epoch || stateStore.LotState() != 1)
+			return;
+		int perfT0 = NT_Perf.BeginBurst();
+		bool ok = stateStore.SetLotDelivered(epoch);
+		if (ok)
+		{
+			NT_StateStore verifyDone = new NT_StateStore;
+			verifyDone.Load();
+			if (verifyDone.LotState() != 2 || !verifyDone.CrateOpened())
+				ok = false;
+		}
+		NT_Perf.EndBurst("crate_mark", perfT0);
+		if (!ok)
+			Print("[NT] CRATE_DELIVER_WRITE_FAILED epoch=" + epoch.ToString());
+	}
+
 	// Reset side of the crate: left items deleted, crate closed and locked again.
 	void ResetCrateForNewEpoch()
 	{
+		m_PendingDeliverEpoch = -1;
 		m_MutexHeld = false;
 		m_MutexOpener = 0;
 		if (!m_Crate)

@@ -2,13 +2,14 @@
 
 Un tren con script para DayZ que recorre la red ferroviaria vanilla: para en las estaciones, da la vuelta en los extremos y lleva loot en los vagones y una caja cerrada en el vagón plataforma.
 
-**Estado: 0.9.0, en pruebas.** Lo medido hasta ahora es solo de servidor. Falta la sesión con jugadores: ver el tren desde el cliente, ir montado en los vagones, abrir la caja en partida y encontrarse el tren en la vía.
+**Estado: 0.9.0-rc5.** En servidor retail 1.30.164423 pasa las 11 pruebas de regresión y un soak de 6 horas (memoria estable, sin errores de script). Con cliente real se ha probado poco: unos pocos viajes de pasajero con un solo jugador. Falta rodaje con varios jugadores a la vez.
 
 ## Qué hace
 - Chernarus: la red completa (`red_completa`) o una lanzadera de prueba de 2 estaciones (`lanzadera_cherno`).
 - Livonia: `red_enoch`.
 - Usa los modelos de tren que ya trae DayZ. Este repositorio no incluye modelos ni texturas.
 - El loot de los vagones se crea cuando un jugador se acerca al tren parado.
+- Pasajeros: el tren lleva a quien sube con el tren parado en una estación. Quien salta a un tren en marcha se queda en la vía.
 - La caja se abre con una acción larga y su contenido se configura de tres formas: `depot`, `list` o `lbcore`.
 - El tren y su loot no se guardan entre reinicios. Solo se guarda un estado mínimo, para que un reinicio no regenere la caja antes de tiempo.
 

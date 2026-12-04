@@ -27,6 +27,11 @@ class NT_ConsistPose
 	bool m_LastClamped = false;
 	int m_CycleIndex = 0;
 	int m_ReversalsPerCycle = -1;
+	// Last result of ComputePoseForPiece: model forward and the two bogie points on the rail.
+	vector m_LastDir = Vector(0, 0, 1);
+	vector m_LastBogieFront = vector.Zero;
+	vector m_LastBogieRear = vector.Zero;
+	bool m_LastFacingFlip = false;
 
 	bool Init(NT_Route route, NT_ConsistDef consistDef)
 	{
@@ -234,7 +239,7 @@ class NT_ConsistPose
 			if (IsOddReversal(leg))
 				facingFlip = !facingFlip;
 			if (facingFlip)
-				orientDir = Vector(-bogieDir[0], bogieDir[1], -bogieDir[2]);
+				orientDir = Vector(-bogieDir[0], -bogieDir[1], -bogieDir[2]);
 			pose.dir = orientDir;
 			float horiz = Math.Sqrt(orientDir[0] * orientDir[0] + orientDir[2] * orientDir[2]);
 			pose.yawDeg = NormalizeDeg(Math.Atan2(orientDir[0], orientDir[2]) * Math.RAD2DEG);
@@ -310,10 +315,14 @@ class NT_ConsistPose
 		if (IsOddReversal(leg))
 			facingFlip = !facingFlip;
 		if (facingFlip)
-			orientDir = Vector(-bogieDir[0], bogieDir[1], -bogieDir[2]);
+			orientDir = Vector(-bogieDir[0], -bogieDir[1], -bogieDir[2]);
 		float horiz = Math.Sqrt(orientDir[0] * orientDir[0] + orientDir[2] * orientDir[2]);
 		yawRad = Math.Atan2(orientDir[0], orientDir[2]);
 		pitchRad = Math.Atan2(orientDir[1], horiz);
+		m_LastDir = orientDir;
+		m_LastBogieFront = frontPos;
+		m_LastBogieRear = rearPos;
+		m_LastFacingFlip = facingFlip;
 		return true;
 	}
 

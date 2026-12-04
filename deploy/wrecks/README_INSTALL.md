@@ -3,7 +3,7 @@
 Es para la ruta `red_completa` de Chernarus. Lo aplicas tú: no se ha tocado nada de tu servidor.
 
 ## 1. Mod: trenes del mapa (WRP)
-No hay que hacer nada aparte. El mod `NexoTrain` oculta los **153** vagones y locomotoras del mapa que quedan dentro del gálibo de la ruta. Lo hace al arrancar, en el servidor y en cada cliente:
+No hay que hacer nada aparte. El mod `NexoTrain` oculta **195** objetos del mapa que el tren atravesaría: 153 vagones y locomotoras, y otros 42 que salieron al recorrer la ruta con rayos en el servidor (18 contenedores, 8 pilas de tablas y palés, 2 BRDM, 7 hojas de portón de vía y 7 postes). Lo hace al arrancar, en el servidor y en cada cliente, y el cliente lo repite cuando el juego los vuelve a cargar al acercarse:
 - quita los flags de visible y sólido;
 - destruye el cuerpo físico.
 
@@ -18,10 +18,10 @@ python apply_mission_patch.py "<ruta a tu mpmissions>\dayzOffline.chernarusplus"
 ```
 
 - `cfgeventspawns.xml`: comenta las **21** posiciones del evento `StaticTrain`, porque todas ponen un tren sobre la vía. Con eso el evento se queda sin sitios. El diff exacto está en `cfgeventspawns.diff.txt`.
-- `mapgrouppos.xml`: quita los **86** grupos de loot de los edificios de tren que el mod oculta. Los otros 22 trenes con loot del mapa quedan fuera de la ruta y no se tocan. La lista está en `red_completa_mapgrouppos_exclude.json`.
+- `mapgrouppos.xml`: quita los **95** grupos de loot de los trenes (86) y contenedores (9) que el mod oculta. Los otros 22 trenes con loot del mapa quedan fuera de la ruta y no se tocan. La lista está en `red_completa_mapgrouppos_exclude.json`.
 - Antes de escribir guarda copias `*.bak-nexotrain`. Para deshacer, restaura esas copias.
 
-En la vanilla 1.30, el `--dry-run` da: «21 of 21» y «86».
+En la vanilla 1.30, el `--dry-run` da: «21 of 21» y «95».
 
 ## Medido en el servidor de pruebas (solo servidor, DayZServer 1.30.164423.89)
 

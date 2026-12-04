@@ -12,7 +12,7 @@
   "lootCooldownS": 3600,
   "storeRadiusM": 30.0,
   "resetClearM": 150.0,
-  "crateOpenS": 20.0,
+  "crateOpenS": 10.0,
   "depotPos": "",
   "depotTarget": 10,
   "perfLog": false,

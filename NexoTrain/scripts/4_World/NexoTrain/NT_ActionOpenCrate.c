@@ -3,7 +3,13 @@ class ActionNT_OpenCrateCB : ActionContinuousBaseCB
 {
 	override void CreateActionComponent()
 	{
-		m_ActionData.m_ActionComponent = new CAContinuousTime(NT_Config.CrateOpenS());
+		float seconds = NT_Config.CrateOpenS();
+		NT_LockedCrate crate = null;
+		if (m_ActionData.m_Target)
+			crate = NT_LockedCrate.Cast(m_ActionData.m_Target.GetObject());
+		if (crate)
+			seconds = crate.NT_OpenSeconds();
+		m_ActionData.m_ActionComponent = new CAContinuousTime(seconds);
 	}
 }
 

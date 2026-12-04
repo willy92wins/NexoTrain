@@ -28,11 +28,12 @@ modded class MissionServer
 	}
 }
 
-// Client pose lives on NT_Car_Base (F3C): synced keyframe, clock estimator and
-// OnNetworkTransformUpdate. It is exercised with the client test harness.
+// Client pose lives on NT_Car_Base (F3C): synced keyframe, clock estimator and one transform per
+// rendered frame. OnNetworkTransformUpdate returns the same pose when a network update arrives.
 modded class MissionGameplay
 {
 	bool m_NT_ClockPingStarted = false;
+	ref NT_PoseDiag m_NT_PoseDiag;
 
 	override void OnInit()
 	{
@@ -47,7 +48,23 @@ modded class MissionGameplay
 		if (m_NT_ClockPingStarted)
 			return;
 		m_NT_ClockPingStarted = true;
+		if (NT_Config.PoseDiag() > 0)
+			m_NT_PoseDiag = new NT_PoseDiag;
 		GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(this.NT_ClockPingTick, 1000, false);
+	}
+
+	override void OnUpdate(float timeslice)
+	{
+		super.OnUpdate(timeslice);
+		if (GetGame().IsServer())
+			return;
+		if (m_NT_PoseDiag)
+			m_NT_PoseDiag.BeforeFrame();
+		NT_Car_Base.NT_ClientFrameAll();
+		NT_LockedCrate.NT_ClientFrameCrate();
+		NT_WreckRemover.ClientFrameWrecks();
+		if (m_NT_PoseDiag)
+			m_NT_PoseDiag.AfterFrame(timeslice);
 	}
 
 	// Clock ping, F3C_SPEC section 3 v1.1: one Param1 per ping is the allowed allocation.

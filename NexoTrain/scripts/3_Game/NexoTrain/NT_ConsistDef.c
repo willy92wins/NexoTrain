@@ -48,21 +48,21 @@ class NT_ConsistDef
 	}
 
 	// Measured defaults per car class (2026-12-01):
-	// - bottomOffset: height of the model origin above the track line, the median of Bohemia's own
-	//   placement of the same wrecks on the Chernarus tracks (WRP): box 2.58 (n 17), flat 1.39 (n 11),
-	//   tanker 2.77 (n 3), 742 3.39 (n 2; the red loco is assumed equal to the blue one).
+	// - bottomOffset: height of the model origin above the route line. The head of the rails is 1.064 m above the line;
+	//   the wheels touch 1.034 m above it (flange 0.03 m below the head). Depth of the wheels under the origin, from the
+	//   meshes: 742 2.166, box 1.588, tanker 1.762, flat 0.383.
 	// - bogieHalf: lowest collision-geometry clusters from upward raycasts: 742 +-3.1, tanker +-3.3.
 	//   The box and flat geometry has no wheels, so they keep 0.32 * length (unmeasured).
 	static float MeasuredBottomOffset(string className)
 	{
 		if (className.IndexOf("WagonBox") >= 0)
-			return 2.58;
+			return 2.62;
 		if (className.IndexOf("WagonFlat") >= 0)
-			return 1.39;
+			return 1.42;
 		if (className.IndexOf("WagonTanker") >= 0)
-			return 2.77;
+			return 2.8;
 		if (className.IndexOf("742") >= 0)
-			return 3.39;
+			return 3.2;
 		return 0.0;
 	}
 	static float MeasuredBogieHalf(string className, float length)

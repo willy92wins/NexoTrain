@@ -2,7 +2,7 @@
 // Transform tick (F7 decision: 10 Hz; plan v2 section 6 names a 100 ms tick).
 const int NT_TICK_MS = 100;
 // Wake ramp: pieces placed and crushed per tick (7 pieces in 4 ticks, within 0.35 s).
-const int NT_WAKE_PIECES_PER_TICK = 2;
+const int NT_WAKE_PIECES_PER_TICK = 1;
 
 class NT_TrainService
 {
@@ -1093,7 +1093,9 @@ class NT_TrainService
 		SecStart();
 		CheckKeyframeChange();
 		SecEnd(0);
-		// Stop and depart events from the profile sample, plus lazy stores while stopped.
+		if (m_CrateService)
+			m_CrateService.ProcessPendingDeliver(nowMs);
+		// Stop and depart events from the profile sample.
 		if (m_Profile)
 		{
 			NT_SampleResult sample = m_Profile.Sample(CycleT(m_TrainElapsedMs));
@@ -1109,8 +1111,6 @@ class NT_TrainService
 				m_HasPrevSample = true;
 				m_PrevStopped = stoppedNow;
 				m_PrevSampleV = sample.v;
-				if (stoppedNow && m_LootService)
-					m_LootService.TryCreateStoresAtStop();
 			}
 		}
 		SecEnd(1);
@@ -1126,5 +1126,9 @@ class NT_TrainService
 		// so a piece never jumps from a stale pose when a player enters R_act.
 		ApplyPoses(m_TrainElapsedMs);
 		m_WasActive = true;
+		// Lazy stores compare players with the wagon positions, which are stale while the service
+		// sleeps and during the wake ramp: only checked once every piece is at the current pose.
+		if (m_PrevStopped && m_WakePlaced < 0 && m_LootService)
+			m_LootService.TryCreateStoresAtStop();
 	}
 }

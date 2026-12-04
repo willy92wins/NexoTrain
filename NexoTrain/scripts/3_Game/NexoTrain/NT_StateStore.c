@@ -141,6 +141,15 @@ class NT_StateStore
 		m_State = new NT_StateData;
 		m_State.rev = 0;
 		m_LastSlot = -1;
+		if (!FileExist(PathA()) && !FileExist(PathB()))
+		{
+			Print("[NT] STATE_NEW");
+			return;
+		}
+		// Whether the lot of this epoch was made is unknown: it counts as reserved, like after a crash
+		// between the reservation and the delivery, so it is not made twice. The next loot reset frees it.
+		m_State.lotEpoch = m_State.lootEpoch;
+		m_State.lotState = 1;
 		m_LootLocked = true;
 		m_CorruptStart = true;
 		Print("[NT] STATE_CORRUPT_START_LEG0");

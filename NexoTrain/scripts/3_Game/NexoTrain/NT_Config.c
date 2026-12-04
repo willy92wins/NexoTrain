@@ -56,7 +56,8 @@ class NT_ConfigData
 	int lootCooldownS = 3600;
 	float storeRadiusM = 30.0;
 	float resetClearM = 150.0;
-	float crateOpenS = 20.0;
+	// Below dwellManeuver: an open that ends after the departure is rejected.
+	float crateOpenS = 10.0;
 	// Empty means auto: 30 m beside the itinerary start, on the ground. Otherwise "x y z".
 	string depotPos = "";
 	// Depot refill: at service start and at each loot reset the depot is topped up to this many
@@ -65,6 +66,9 @@ class NT_ConfigData
 	// F7 performance instrumentation. Off by default; the test runner turns it on.
 	bool perfLog = false;
 	int perfWindowS = 10;
+	// Client only: writes the train pose seen by this client to $profile:NexoTrain/posediag.jsonl.
+	// 1 = normal movement. 2 = also plays the 0.9.0-rc3 movement for comparison, 20 s each.
+	int poseDiag = 0;
 	ref NT_CrateLootCfg crateLoot = new NT_CrateLootCfg;
 }
 class NT_Config
@@ -243,7 +247,7 @@ class NT_Config
 		NT_ConfigData data = LoadOrCreateDefault();
 		if (data && data.crateOpenS > 0.0)
 			return data.crateOpenS;
-		return 20.0;
+		return 10.0;
 	}
 	// Configured depot position, or vector.Zero for the auto position beside the itinerary start.
 	static vector DepotPos()
@@ -271,6 +275,13 @@ class NT_Config
 		if (!data)
 			return false;
 		return data.perfLog;
+	}
+	static int PoseDiag()
+	{
+		NT_ConfigData data = LoadOrCreateDefault();
+		if (!data)
+			return 0;
+		return data.poseDiag;
 	}
 	static int PerfWindowS()
 	{

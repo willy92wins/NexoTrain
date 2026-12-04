@@ -73,9 +73,75 @@ class NT_LockedCrate extends GunCase_ColorBase
 {
 	bool m_NT_ServerFilling = false;
 	static int s_NT_LiveCount = 0;
+	// crateOpenS of the server config. The client times the open action with it, not with its own file.
+	float m_NT_OpenS = 0;
+	// Consist index of the wagon that carries the crate, -1 until the server sets it.
+	int m_NT_CarPiece = -1;
+	static NT_LockedCrate s_NT_ClientCrate;
 
 	void NT_LockedCrate()
 	{
+		RegisterNetSyncVariableFloat("m_NT_OpenS", 0, 0, 1);
+		RegisterNetSyncVariableInt("m_NT_CarPiece");
+		s_NT_ClientCrate = this;
+	}
+
+	void NT_SetCarPiece(int pieceIndex)
+	{
+		m_NT_CarPiece = pieceIndex;
+		SetSynchDirty();
+	}
+
+	// Server and client: the crate stands in the middle of the deck of its wagon.
+	void NT_PlaceOnCar(NT_Car_Base flat)
+	{
+		vector mat[4];
+		flat.GetTransform(mat);
+		vector offset = Vector(0, 0.774 + 0.05, 0);
+		vector pos = mat[3] + mat[0] * offset[0];
+		pos = pos + mat[1] * offset[1];
+		pos = pos + mat[2] * offset[2];
+		vector crateMat[4];
+		crateMat[0] = mat[0];
+		crateMat[1] = mat[1];
+		crateMat[2] = mat[2];
+		crateMat[3] = pos;
+		SetTransform(crateMat);
+		Update();
+	}
+
+	// Client only, after the pieces of the frame: the crate moves with the wagon the player sees.
+	static void NT_ClientFrameCrate()
+	{
+		NT_LockedCrate crate = s_NT_ClientCrate;
+		if (!crate || crate.m_NT_CarPiece < 0)
+			return;
+		if (!NT_Car_Base.NT_ClientPoseEnabled() || NT_Car_Base.s_NT_DiagMode != 0)
+			return;
+		NT_Car_Base flat = NT_Car_Base.NT_KnownPieceByIndex(crate.m_NT_CarPiece);
+		if (!flat || !flat.m_NT_HasFramePose)
+			return;
+		if (vector.DistanceSq(crate.m_NT_LastFlatPos, flat.m_NT_FramePos) < 0.00000001 && vector.DistanceSq(crate.GetPosition(), crate.m_NT_LastCratePos) < 0.000001)
+			return;
+		crate.NT_PlaceOnCar(flat);
+		crate.m_NT_LastFlatPos = flat.m_NT_FramePos;
+		crate.m_NT_LastCratePos = crate.GetPosition();
+	}
+
+	vector m_NT_LastFlatPos = vector.Zero;
+	vector m_NT_LastCratePos = vector.Zero;
+
+	void NT_SetOpenSeconds(float seconds)
+	{
+		m_NT_OpenS = seconds;
+		SetSynchDirty();
+	}
+
+	float NT_OpenSeconds()
+	{
+		if (m_NT_OpenS > 0.0)
+			return m_NT_OpenS;
+		return NT_Config.CrateOpenS();
 	}
 
 	void ~NT_LockedCrate()

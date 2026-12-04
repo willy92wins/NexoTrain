@@ -14,6 +14,7 @@ The crate holds at most `maxItems` top-level items. The default is 10, the measu
 The items are real CE instances lying in a small loot depot near the start of the route. When a player opens the crate, those instances move into it.
 - The Central Economy fills the depot only on a fresh storage (InitialSpawn). Without players it runs no respawn cycle, so NexoTrain refills the depot itself: at service start and after each loot reset it tops the loose items within 15 m of the depot up to `depotTarget` (top-level config key, default 10, `0` turns the refill off). Each class of `depot.classes` is capped at `ceil(depotTarget / number of classes)`. The server logs `DEPOT_REFILL added=N total=M target=T`.
 - The bound is this own cap, not the global CE nominal of those classes: at most `depotTarget` loose items in the depot, and at most `maxItems` per lot in the crate. The refilled items get their lifetime from `types.xml`.
+- `nominal` 0 in `types.xml` does not keep a class out of the crate: the refill creates every class of `depot.classes`. To exclude one, remove it from that list.
 
 1. Copy `config.example.depot.json` into the server's `NexoTrain/config.json`, or merge its `crateLoot` entry, and edit `depot.classes`:
    - `class`;
@@ -47,3 +48,6 @@ The server creates the items itself when the crate is opened. The CE does not co
 - An unknown preset name gives `CRATE_LOOT_INVALID reason=preset` and an empty crate.
 - A fresh LBCore install (tested with 4.5.3) writes `ItemPresets.json` with an empty `presetLists`, so no preset exists yet. Create one first, with the in-game LBmaster admin menu (Loadout editor), or by hand in `presetLists`: one category whose `base` holds the preset (`presetName`, `items` = names of item presets) and whose `items` holds one item preset per class (`presetName`, `itemname` = class name). Then put that `presetName` in `lbcore.presets` and restart.
 - No mission change.
+
+## What has been measured
+See the summary in `NexoTrain_dev/tests/` (runs `crate-*`). The player-facing part (opening the crate in game) is in the player session document.
