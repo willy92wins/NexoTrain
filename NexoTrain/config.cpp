@@ -13,7 +13,7 @@ class CfgSlots
 	class Slot_NT_Store
 	{
 		name = "NT_Store";
-		displayName = "NT Store";
+		displayName = "$STR_NT_STORE_SLOT";
 		ghostIcon = "set:dayz_inventory image:missing";
 	};
 };
@@ -58,8 +58,8 @@ class CfgVehicles
 	class NT_CargoStore : Container_Base
 	{
 		scope = 2;
-		displayName = "NT Cargo Store";
-		descriptionShort = "NexoTrain cargo store";
+		displayName = "$STR_NT_CARGO_NAME";
+		descriptionShort = "$STR_NT_CARGO_DESC";
 		model = "\DZ\gear\containers\Protector_Case.p3d";
 		inventorySlot[] = {"NT_Store"};
 		itemsCargoSize[] = {10, 10};
@@ -70,14 +70,14 @@ class CfgVehicles
 	class NT_LockedCrate : GunCase_Black
 	{
 		scope = 2;
-		displayName = "NT Locked Crate";
-		descriptionShort = "NexoTrain locked crate";
+		displayName = "$STR_NT_CRATE_NAME";
+		descriptionShort = "$STR_NT_CRATE_DESC";
 	};
 	class NT_LootDepot : HouseNoDestruct
 	{
 		scope = 2;
-		displayName = "NT Loot Depot";
-		descriptionShort = "NexoTrain loot depot";
+		displayName = "$STR_NT_DEPOT_NAME";
+		descriptionShort = "$STR_NT_DEPOT_DESC";
 		model = "\DZ\gear\containers\Protector_Case.p3d";
 	};
 	class NT_Car_742Blue_FFB : NT_Car_742Blue
