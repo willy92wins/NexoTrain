@@ -21,7 +21,7 @@ class ActionNT_OpenCrate : ActionContinuousBase
 		m_CommandUID = DayZPlayerConstants.CMD_ACTIONMOD_OPENITEM;
 		m_CommandUIDProne = DayZPlayerConstants.CMD_ACTIONFB_OPENITEM;
 		m_SpecialtyWeight = UASoftSkillsWeight.ROUGH_LOW;
-		m_Text = "Open crate";
+		m_Text = "#STR_NT_OPEN_CRATE";
 	}
 
 	override void CreateConditionComponents()
