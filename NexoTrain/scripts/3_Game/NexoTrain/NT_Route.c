@@ -394,18 +394,19 @@ class NT_Route
 	}
 	NT_EvalResult Eval(int legIndex, float sLeg)
 	{
-		NT_EvalResult empty = new NT_EvalResult;
 		NT_Leg leg = GetLeg(legIndex);
 		if (!leg)
 		{
-			empty.clamped = true;
-			return empty;
+			NT_EvalResult missingLegResult = new NT_EvalResult;
+			missingLegResult.clamped = true;
+			return missingLegResult;
 		}
 		NT_Polyline poly = GetLegPolyline(legIndex);
 		if (!poly)
 		{
-			empty.clamped = true;
-			return empty;
+			NT_EvalResult missingPolyResult = new NT_EvalResult;
+			missingPolyResult.clamped = true;
+			return missingPolyResult;
 		}
 		bool clampedFlag = false;
 		float legLen = LegLength(legIndex);
@@ -440,18 +441,19 @@ class NT_Route
 	}
 	NT_EvalResult EvalBinary(int legIndex, float sLeg)
 	{
-		NT_EvalResult empty = new NT_EvalResult;
 		NT_Leg leg = GetLeg(legIndex);
 		if (!leg)
 		{
-			empty.clamped = true;
-			return empty;
+			NT_EvalResult binaryMissingLegResult = new NT_EvalResult;
+			binaryMissingLegResult.clamped = true;
+			return binaryMissingLegResult;
 		}
 		NT_Polyline poly = GetLegPolyline(legIndex);
 		if (!poly)
 		{
-			empty.clamped = true;
-			return empty;
+			NT_EvalResult binaryMissingPolyResult = new NT_EvalResult;
+			binaryMissingPolyResult.clamped = true;
+			return binaryMissingPolyResult;
 		}
 		bool clampedFlag = false;
 		float legLen = LegLength(legIndex);
