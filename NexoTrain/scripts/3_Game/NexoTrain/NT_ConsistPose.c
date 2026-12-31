@@ -204,7 +204,7 @@ class NT_ConsistPose
 			bool rearClamped = BackWalkPos(leg, sLeg, dRearBogie, rearPos);
 			if (frontClamped || rearClamped)
 				m_LastClamped = true;
-			NT_PiecePose pose = new NT_PiecePose;
+			NT_PiecePose pose = poses.Get(pieceIdx);
 			pose.pieceIndex = pieceIdx;
 			pose.orderIndex = k;
 			pose.bogieFront = frontPos;
