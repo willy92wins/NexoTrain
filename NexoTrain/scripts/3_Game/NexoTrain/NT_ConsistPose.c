@@ -204,7 +204,7 @@ class NT_ConsistPose
 			bool rearClamped = BackWalkPos(leg, sLeg, dRearBogie, rearPos);
 			if (frontClamped || rearClamped)
 				m_LastClamped = true;
-			NT_PiecePose pose = new NT_PiecePose;
+			NT_PiecePose pose = poses.Get(pieceIdx);
 			pose.pieceIndex = pieceIdx;
 			pose.orderIndex = k;
 			pose.bogieFront = frontPos;
@@ -244,7 +244,6 @@ class NT_ConsistPose
 			float horiz = Math.Sqrt(orientDir[0] * orientDir[0] + orientDir[2] * orientDir[2]);
 			pose.yawDeg = NormalizeDeg(Math.Atan2(orientDir[0], orientDir[2]) * Math.RAD2DEG);
 			pose.pitchDeg = Math.Atan2(orientDir[1], horiz) * Math.RAD2DEG;
-			poses.Set(pieceIdx, pose);
 			frontDist = frontDist + piece.length_m + gapEff;
 		}
 		return poses;
