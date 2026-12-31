@@ -111,7 +111,8 @@ class ConsistPoseAllocationModel(unittest.TestCase):
             "//! Allocation-free single-piece pose", 1)[0]
         self.assertEqual(method.count("new NT_PiecePose"), 1)
         self.assertIn("poses.Insert(new NT_PiecePose)", method)
-        self.assertIn("poses.Get(pieceIdx)", method)
+        self.assertIn("NT_PiecePose pose = poses.Get(pieceIdx);", method)
+        self.assertNotIn("poses.Set(", method)
         for field in ("pieceIndex", "orderIndex", "bogieFront", "bogieRear", "clamped",
                       "pos", "dir", "yawDeg", "pitchDeg"):
             self.assertIn("pose." + field + " =", method)
